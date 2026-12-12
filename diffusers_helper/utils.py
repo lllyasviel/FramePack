@@ -52,10 +52,10 @@ def resize_and_center_crop(image, target_width, target_height):
     resized_width = int(round(original_width * scale_factor))
     resized_height = int(round(original_height * scale_factor))
     resized_image = pil_image.resize((resized_width, resized_height), Image.LANCZOS)
-    left = (resized_width - target_width) / 2
-    top = (resized_height - target_height) / 2
-    right = (resized_width + target_width) / 2
-    bottom = (resized_height + target_height) / 2
+    left = (resized_width - target_width) // 2
+    top = (resized_height - target_height) // 2
+    right = left + target_width
+    bottom = top + target_height
     cropped_image = resized_image.crop((left, top, right, bottom))
     return np.array(cropped_image)
 
